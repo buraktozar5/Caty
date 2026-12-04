@@ -1,0 +1,16 @@
+{
+  "name": "Pati İzi: Yavruları Kurtar",
+  "short_name": "Pati İzi",
+  "description": "Paw Trail: Kitty Escape — a cosy cat puzzle game",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F8CFA6",
+  "theme_color": "#F6A55B",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

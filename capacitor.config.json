@@ -1,0 +1,11 @@
+{
+  "appId": "com.pawtrail.kittyescape",
+  "appName": "Pati İzi",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#F8CFA6",
+    "allowMixedContent": false,
+    "captureInput": false,
+    "webContentsDebuggingEnabled": false
+  }
+}

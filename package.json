@@ -1,0 +1,24 @@
+{
+  "name": "paw-trail-kitty-escape",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PATİ İZİ: Yavruları Kurtar / PAW TRAIL: Kitty Escape — cosy cat puzzle game for Android",
+  "scripts": {
+    "levels": "node tools/generate-levels.js",
+    "verify": "node tools/verify-levels.js",
+    "icons": "node tools/make-icons.js",
+    "sync": "npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor-community/admob": "9.0.0",
+    "@capacitor/android": "9.0.0",
+    "@capacitor/app": "9.0.2",
+    "@capacitor/core": "9.0.0",
+    "@capacitor/haptics": "9.0.0",
+    "@capacitor/preferences": "9.0.2",
+    "@capacitor/share": "9.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.0.0"
+  }
+}

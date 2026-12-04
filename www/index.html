@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#F6A55B">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="description" content="Pati İzi: Yavruları Kurtar — sevimli kedi bulmaca oyunu / Paw Trail: Kitty Escape — a cosy cat puzzle game">
+<title>Pati İzi: Yavruları Kurtar</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="bgfx"></canvas>
+
+  <section id="splash" class="screen on">
+    <div class="logo"><span class="l1" data-t="title1">PATİ İZİ</span><span class="l2" data-t="title2">Yavruları Kurtar</span></div>
+    <div class="splash-paws"><svg viewBox="0 0 24 24"><use href="#paw"/></svg><svg viewBox="0 0 24 24"><use href="#paw"/></svg><svg viewBox="0 0 24 24"><use href="#paw"/></svg><svg viewBox="0 0 24 24"><use href="#paw"/></svg></div>
+  </section>
+
+  <section id="menu" class="screen">
+    <div class="topbar">
+      <div class="chip coins"><i data-icon="coin"></i><span class="coins-val">0</span></div>
+      <div class="grow"></div>
+      <button class="icon-btn" id="btnAch" aria-label="achievements"><i data-icon="trophy"></i></button>
+      <button class="icon-btn" id="btnSettings" aria-label="settings"><i data-icon="gear"></i></button>
+    </div>
+    <div class="logo menu-logo"><span class="l1" data-t="title1">PATİ İZİ</span><span class="l2" data-t="title2">Yavruları Kurtar</span></div>
+    <div class="menu-scene"><canvas id="menuCanvas"></canvas></div>
+    <div class="menu-buttons">
+      <button class="btn play" id="btnPlay"><span data-t="play">OYNA</span><small id="playSub"></small></button>
+      <div class="row">
+        <button class="btn blue sub" id="btnLevels"><i data-icon="map"></i><span data-t="levels">BÖLÜMLER</span></button>
+        <button class="btn pink sub" id="btnHouse"><i data-icon="house"></i><span data-t="house">KEDİ EVİ</span></button>
+      </div>
+      <button class="btn green sub" id="btnDaily"><i data-icon="calendar"></i><span data-t="daily">GÜNLÜK BULMACA</span><span class="badge ok" id="dailyBadge" hidden>✓</span></button>
+    </div>
+  </section>
+
+  <section id="levels" class="screen">
+    <div class="head">
+      <button class="icon-btn" data-back aria-label="back"><i data-icon="back"></i></button>
+      <h1 data-t="levels">BÖLÜMLER</h1>
+      <div class="chip coins"><i data-icon="coin"></i><span class="coins-val">0</span></div>
+    </div>
+    <div class="zones" id="zones"></div>
+  </section>
+
+  <section id="game" class="screen">
+    <div class="ghead">
+      <button class="icon-btn" id="btnGameHome" aria-label="menu"><i data-icon="home"></i></button>
+      <div class="gtitle"><b id="gTitle">Bölüm 1</b><span id="gZone"></span></div>
+      <div class="chip coins"><i data-icon="coin"></i><span class="coins-val">0</span></div>
+    </div>
+    <div class="gsub">
+      <span class="pill"><span data-t="moves">Hamle</span> <b id="gMoves">0</b></span>
+      <span class="pill" id="gGoal"></span>
+    </div>
+    <div class="stage" id="stage"><canvas id="board"></canvas><div class="tut" id="tut"></div></div>
+    <div class="gfoot">
+      <button class="btn white" id="btnUndo"><i data-icon="undo"></i><span data-t="undo">Geri Al</span></button>
+      <button class="btn" id="btnHint"><i data-icon="bulb"></i><span data-t="hint">İpucu</span><span class="badge" id="hintBadge" hidden>0</span></button>
+      <button class="btn white" id="btnRestart"><i data-icon="restart"></i><span data-t="restart">Baştan</span></button>
+    </div>
+  </section>
+
+  <section id="house" class="screen">
+    <div class="head">
+      <button class="icon-btn" data-back aria-label="back"><i data-icon="back"></i></button>
+      <h1 data-t="houseTitle">Kedi Evi</h1>
+      <div class="chip coins"><i data-icon="coin"></i><span class="coins-val">0</span></div>
+    </div>
+    <div class="room"><canvas id="roomCanvas"></canvas></div>
+    <div class="pill room-info" id="houseInfo"></div>
+    <div class="house-empty bubble" id="houseEmpty" hidden></div>
+    <button class="btn pink shop-toggle" id="btnShop"><i data-icon="cart"></i><span data-t="shop">Eşyalar</span></button>
+    <div class="shop" id="shop">
+      <div class="grab"></div>
+      <h3><span data-t="shop">Eşyalar</span><button class="icon-btn" id="btnShopClose" aria-label="close"><i data-icon="close"></i></button></h3>
+      <div class="shop-list" id="shopList"></div>
+    </div>
+  </section>
+
+  <div class="modal hidden" id="modal"></div>
+  <div id="toasts"></div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="paw" viewBox="0 0 24 24"><ellipse cx="12" cy="15.5" rx="5.6" ry="4.6"/><ellipse cx="5.3" cy="10" rx="2.2" ry="2.8"/><ellipse cx="9.3" cy="6" rx="2.2" ry="2.9"/><ellipse cx="14.7" cy="6" rx="2.2" ry="2.9"/><ellipse cx="18.7" cy="10" rx="2.2" ry="2.8"/></symbol>
+  </defs>
+</svg>
+
+<script src="js/engine.js"></script>
+<script src="js/levels.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/art.js"></script>
+<script src="js/platform.js"></script>
+<script src="js/house.js"></script>
+<script src="js/progress.js"></script>
+<script src="js/game.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
